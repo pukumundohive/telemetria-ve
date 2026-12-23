@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-23 15:06 UTC",
+  "updated_utc": "2026-12-23 17:06 UTC",
   "author": "nahupadilla",
   "sources": {
     "open_meteo": {
@@ -7,8 +7,8 @@
       "places": [
         {
           "name": "Caracas",
-          "current_temp": 27.7,
-          "current_time": "2026-12-23T11:00",
+          "current_temp": 29.7,
+          "current_time": "2026-12-23T13:00",
           "dates": [
             "2026-12-17",
             "2026-12-18",
@@ -30,8 +30,8 @@
         },
         {
           "name": "Maracaibo",
-          "current_temp": 32.6,
-          "current_time": "2026-12-23T11:00",
+          "current_temp": 34.6,
+          "current_time": "2026-12-23T13:00",
           "dates": [
             "2026-12-17",
             "2026-12-18",
@@ -53,8 +53,8 @@
         },
         {
           "name": "Ciudad Guayana",
-          "current_temp": 30.6,
-          "current_time": "2026-12-23T11:00",
+          "current_temp": 32.5,
+          "current_time": "2026-12-23T13:00",
           "dates": [
             "2026-12-17",
             "2026-12-18",
@@ -114,8 +114,15 @@
       ]
     },
     "gdelt": {
-      "status": "error",
-      "error": "HTTP Error 429: Too Many Requests"
+      "status": "ok",
+      "count": 15,
+      "sample_titles": [
+        "委內瑞拉特赦逾千人 川普表歡迎 | 政治犯 | 美國總統川普 | 酷刑",
+        "UE prevé reducir aranceles a importaciones no petroleras de Venezuela",
+        "La Unión Europea reducirá aranceles a productos venezolanos en 2027 para impulsar las exportaciones",
+        "Venezuela y la UE aparcan las tensiones para impulsar el comercio bilateral",
+        "Editorial : Libertad conquistada en Venezuela"
+      ]
     }
   }
 }
