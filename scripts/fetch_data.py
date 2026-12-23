@@ -52,8 +52,11 @@ def get_world_bank():
     }
 
 def get_gdelt():
-    url = "https://api.gdeltproject.org/api/v2/doc/doc?query=Venezuela&mode=artlist&maxrecords=25&format=json"
-    data = fetch_json(url, timeout=30, retries=3, backoff=12)
+    url = (
+        "https://api.gdeltproject.org/api/v2/doc/doc"
+        "?query=Venezuela&mode=artlist&maxrecords=15&timespan=7d&format=json"
+    )
+    data = fetch_json(url, timeout=30, retries=3, backoff=15)
     arts = data.get("articles", [])
     return {
         "status": "ok",
