@@ -1,12 +1,21 @@
 import json
 import os
+import time
 from datetime import datetime, timezone
+import urllib.error
 import urllib.request
 
-def fetch_json(url, timeout=20):
+def fetch_json(url, timeout=25, retries=3, backoff=8):
     req = urllib.request.Request(url, headers={"User-Agent": "telemetria-ve-v1/1.0"})
-    with urllib.request.urlopen(req, timeout=timeout) as resp:
-        return json.loads(resp.read().decode("utf-8"))
+    for attempt in range(retries):
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as resp:
+                return json.loads(resp.read().decode("utf-8"))
+        except urllib.error.HTTPError as e:
+            if e.code == 429 and attempt < retries - 1:
+                time.sleep(backoff * (attempt + 1))
+                continue
+            raise
 
 def get_open_meteo():
     places = [
@@ -44,7 +53,7 @@ def get_world_bank():
 
 def get_gdelt():
     url = "https://api.gdeltproject.org/api/v2/doc/doc?query=Venezuela&mode=artlist&maxrecords=25&format=json"
-    data = fetch_json(url)
+    data = fetch_json(url, timeout=30, retries=3, backoff=12)
     arts = data.get("articles", [])
     return {
         "status": "ok",
@@ -54,18 +63,40 @@ def get_gdelt():
 
 def main():
     os.makedirs("data", exist_ok=True)
+    prev_path = "data/latest.json"
+    prev_data = {}
+    if os.path.exists(prev_path):
+        try:
+            with open(prev_path, "r", encoding="utf-8") as f:
+                prev_data = json.load(f)
+        except Exception:
+            prev_data = {}
+
+    now_utc = datetime.now(timezone.utc)
     result = {
-        "updated_utc": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
+        "updated_utc": now_utc.strftime("%Y-%m-%d %H:%M UTC"),
         "author": "nahupadilla",
         "sources": {},
     }
+
     for key, fn in [("open_meteo", get_open_meteo), ("world_bank", get_world_bank), ("gdelt", get_gdelt)]:
         try:
             result["sources"][key] = fn()
         except Exception as e:
-            result["sources"][key] = {"status": "error", "error": str(e)}
+            fallback = prev_data.get("sources", {}).get(key)
+            if fallback and fallback.get("status") == "ok":
+                copy_fb = dict(fallback)
+                copy_fb["stale_fallback"] = True
+                copy_fb["last_error"] = str(e)
+                result["sources"][key] = copy_fb
+            else:
+                result["sources"][key] = {"status": "error", "error": str(e)}
 
-    with open("data/latest.json", "w", encoding="utf-8") as f:
+    with open(prev_path, "w", encoding="utf-8") as f:
+        json.dump(result, f, ensure_ascii=False, indent=2)
+
+    day_path = f"data/history_{now_utc.strftime('%Y-%m-%d')}.json"
+    with open(day_path, "w", encoding="utf-8") as f:
         json.dump(result, f, ensure_ascii=False, indent=2)
 
 if __name__ == "__main__":
