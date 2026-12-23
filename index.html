@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description" content="Monitor V1 de telemetría abierta para Venezuela (Caracas, Zulia y Bolívar). Datos con fuente, frecuencia y estado explícito." />
+  <meta name="description" content="Monitor V1 de telemetría abierta para Venezuela (Caracas, Maracaibo y Ciudad Guayana). Datos con fuente, frecuencia y estado explícito." />
   <meta name="theme-color" content="#0a0c10" />
   <title>Monitor V1 — Telemetría Abierta (Venezuela)</title>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
@@ -46,6 +46,7 @@
     .kpi-val { font-size: 1.5rem; font-weight: 700; font-variant-numeric: tabular-nums; margin: 4px 0; }
     .tag { font-size: 0.78rem; color: var(--muted); }
     .ok { color: var(--accent); }
+    .warn { color: var(--warn); }
     .fail { color: var(--err); }
     .grid-charts { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 14px; margin-bottom: 24px; }
     canvas { max-height: 260px; }
@@ -68,15 +69,15 @@
     <header>
       <div>
         <h1>Monitor V1 — Telemetría Abierta (Venezuela)</h1>
-        <div class="meta">Borrador funcional sin datos inventados · Autoría y fuentes visibles</div>
+        <div class="meta" id="header-meta">Borrador funcional sin datos inventados · Autor: nahupadilla</div>
       </div>
-      <button id="btn-reload" type="button">Actualizar ahora</button>
+      <button id="btn-reload" type="button">Recargar datos</button>
     </header>
 
     <div class="notice">
       <strong>Transparencia editorial:</strong> Esta vista separa hechos/mediciones de cualquier opinión o mensaje partidista.
-      Si una fuente no responde o requiere clave/licencia pendiente, se muestra como <em>Sin dato / pendiente</em>.
-      La consulta de <strong>Open-Meteo</strong> aquí es demostrativa; verifica su licencia antes de uso comercial o institucional.
+      Los datos se leen desde el archivo automático <code>data/latest.json</code> generado por GitHub Actions.
+      Si una fuente falla o aplica límite temporal (ej. HTTP 429), se indica explícitamente; no se rellena con datos inventados.
     </div>
 
     <section class="grid-kpis" id="kpis">
@@ -97,7 +98,7 @@
       </div>
       <div class="card">
         <div class="tag">Fuentes sectoriales / satelitales</div>
-        <div class="kpi-val" style="color:var(--warn)">Pendiente</div>
+        <div class="kpi-val warn">Pendiente</div>
         <div class="meta">CAMS, FIRMS, Guri, BCV, OPEP, CAVENEZ</div>
       </div>
     </section>
@@ -156,119 +157,108 @@
     </section>
 
     <footer>
-      Publicado como borrador técnico inicial. Consulta de navegador realizada en tiempo real; sin proyección ni asesoría financiera regulada.
+      Publicado como borrador técnico inicial por <strong>nahupadilla</strong>. Actualización automática diaria vía GitHub Actions (sin proyección ni asesoría financiera regulada).
     </footer>
   </div>
 
   <script>
     let chartMeteo, chartWB;
 
-    const setStatus = (elId, text, ok = false) => {
+    const setStatus = (elId, text, cls = "fail") => {
       const el = document.getElementById(elId);
       el.textContent = text;
-      el.className = ok ? "ok" : "fail";
+      el.className = cls;
     };
 
-    async function loadMeteo() {
-      const places = [
-        { name: "Caracas", lat: 10.4806, lon: -66.9036 },
-        { name: "Maracaibo", lat: 10.6427, lon: -71.6125 },
-        { name: "Ciudad Guayana", lat: 8.3536, lon: -62.6410 }
-      ];
+    async function loadData() {
       try {
-        const results = await Promise.all(places.map(async p => {
-          const url = `https://api.open-meteo.com/v1/forecast?latitude=${p.lat}&longitude=${p.lon}&daily=temperature_2m_max&current=temperature_2m&timezone=America%2FCaracas&past_days=6&forecast_days=1`;
-          const r = await fetch(url);
-          if (!r.ok) throw new Error("HTTP " + r.status);
-          return { p, data: await r.json() };
-        }));
-
-        const ccs = results[0].data;
-        document.getElementById("kpi-ccs").textContent = `${ccs.current.temperature_2m} °C`;
-        document.getElementById("kpi-ccs-meta").textContent = `Caracas · Corte: ${ccs.current.time} (diaria/horaria)`;
-        setStatus("st-meteo", "OK (en vivo)", true);
-        document.getElementById("meteo-status").textContent = `Última consulta: ${new Date().toLocaleString("es-VE")}`;
-
-        const labels = results[0].data.daily.time;
-        const datasets = results.map((item, i) => ({
-          label: item.p.name,
-          data: item.data.daily.temperature_2m_max,
-          borderColor: ["#00e5b0", "#f4c430", "#60a5fa"][i],
-          tension: 0.25
-        }));
-
-        if (chartMeteo) chartMeteo.destroy();
-        chartMeteo = new Chart(document.getElementById("chartMeteo"), {
-          type: "line",
-          data: { labels, datasets },
-          options: { responsive: true, plugins: { legend: { labels: { color: "#e8edf5" } } } }
-        });
-      } catch (e) {
-        document.getElementById("kpi-ccs").textContent = "Sin dato";
-        setStatus("st-meteo", "Error / sin dato", false);
-        document.getElementById("meteo-status").textContent = "No se pudo cargar Open-Meteo en este momento.";
-      }
-    }
-
-    async function loadWorldBank() {
-      try {
-        const url = "https://api.worldbank.org/v2/country/VEN/indicator/SP.POP.TOTL?format=json&per_page=8";
-        const r = await fetch(url);
+        const r = await fetch("./data/latest.json?t=" + Date.now());
         if (!r.ok) throw new Error("HTTP " + r.status);
-        const json = await r.json();
-        const rows = (json[1] || []).filter(x => x.value !== null).reverse();
-        if (!rows.length) throw new Error("Sin filas");
+        const payload = await r.json();
 
-        const latest = rows[rows.length - 1];
-        document.getElementById("kpi-wb-pop").textContent = Number(latest.value).toLocaleString("es-VE");
-        document.getElementById("kpi-wb-pop-meta").textContent = `Venezuela · Año dato: ${latest.date} (anual)`;
-        setStatus("st-wb", `OK (año ${latest.date})`, true);
-        document.getElementById("wb-status").textContent = `Serie anual ${rows[0].date}–${latest.date}`;
+        document.getElementById("header-meta").textContent =
+          `Última recolección automática: ${payload.updated_utc || "N/D"} · Autor: ${payload.author || "nahupadilla"}`;
 
-        if (chartWB) chartWB.destroy();
-        chartWB = new Chart(document.getElementById("chartWB"), {
-          type: "bar",
-          data: {
-            labels: rows.map(x => x.date),
-            datasets: [{
-              label: "Población (Banco Mundial)",
-              data: rows.map(x => x.value),
-              backgroundColor: "#00e5b0"
-            }]
-          },
-          options: { responsive: true, plugins: { legend: { labels: { color: "#e8edf5" } } } }
-        });
+        // Open-Meteo
+        const meteo = payload.sources?.open_meteo;
+        if (meteo && meteo.status === "ok" && Array.isArray(meteo.places) && meteo.places.length) {
+          const ccs = meteo.places[0];
+          document.getElementById("kpi-ccs").textContent = `${ccs.current_temp} °C`;
+          document.getElementById("kpi-ccs-meta").textContent = `Caracas · Corte: ${ccs.current_time} (diaria/horaria)`;
+          setStatus("st-meteo", "OK (vía Actions)", "ok");
+          document.getElementById("meteo-status").textContent = `Actualizado: ${payload.updated_utc}`;
+
+          const labels = ccs.dates || [];
+          const colors = ["#00e5b0", "#f4c430", "#60a5fa"];
+          const datasets = meteo.places.map((p, i) => ({
+            label: p.name,
+            data: p.temp_max || [],
+            borderColor: colors[i % colors.length],
+            tension: 0.25
+          }));
+
+          if (chartMeteo) chartMeteo.destroy();
+          chartMeteo = new Chart(document.getElementById("chartMeteo"), {
+            type: "line",
+            data: { labels, datasets },
+            options: { responsive: true, plugins: { legend: { labels: { color: "#e8edf5" } } } }
+          });
+        } else {
+          document.getElementById("kpi-ccs").textContent = "Sin dato";
+          setStatus("st-meteo", "Error en recolección", "fail");
+          document.getElementById("meteo-status").textContent = meteo?.error || "Sin dato.";
+        }
+
+        // World Bank
+        const wb = payload.sources?.world_bank;
+        if (wb && wb.status === "ok" && Array.isArray(wb.rows) && wb.rows.length) {
+          const latest = wb.rows[wb.rows.length - 1];
+          document.getElementById("kpi-wb-pop").textContent = Number(latest.value).toLocaleString("es-VE");
+          document.getElementById("kpi-wb-pop-meta").textContent = `Venezuela · Año dato: ${latest.year} (anual)`;
+          setStatus("st-wb", `OK (año ${latest.year})`, "ok");
+          document.getElementById("wb-status").textContent = `Serie anual ${wb.rows[0].year}–${latest.year}`;
+
+          if (chartWB) chartWB.destroy();
+          chartWB = new Chart(document.getElementById("chartWB"), {
+            type: "bar",
+            data: {
+              labels: wb.rows.map(x => x.year),
+              datasets: [{
+                label: "Población (Banco Mundial)",
+                data: wb.rows.map(x => x.value),
+                backgroundColor: "#00e5b0"
+              }]
+            },
+            options: { responsive: true, plugins: { legend: { labels: { color: "#e8edf5" } } } }
+          });
+        } else {
+          document.getElementById("kpi-wb-pop").textContent = "Sin dato";
+          setStatus("st-wb", "Error en recolección", "fail");
+          document.getElementById("wb-status").textContent = wb?.error || "Sin dato.";
+        }
+
+        // GDELT
+        const gdelt = payload.sources?.gdelt;
+        if (gdelt && gdelt.status === "ok") {
+          document.getElementById("kpi-gdelt").textContent = `${gdelt.count} notas`;
+          document.getElementById("kpi-gdelt-meta").textContent = `Muestra reciente GDELT · Corte: ${payload.updated_utc}`;
+          setStatus("st-gdelt", "OK (vía Actions)", "ok");
+        } else {
+          const is429 = (gdelt?.error || "").includes("429");
+          document.getElementById("kpi-gdelt").textContent = is429 ? "Límite (429)" : "Sin dato";
+          document.getElementById("kpi-gdelt").className = "kpi-val " + (is429 ? "warn" : "fail");
+          document.getElementById("kpi-gdelt-meta").textContent = is429
+            ? "GDELT limitó temporalmente las peticiones"
+            : (gdelt?.error || "Error en recolección");
+          setStatus("st-gdelt", is429 ? "Límite temporal (HTTP 429)" : "Error en recolección", is429 ? "warn" : "fail");
+        }
       } catch (e) {
-        document.getElementById("kpi-wb-pop").textContent = "Sin dato";
-        setStatus("st-wb", "Error / sin dato", false);
-        document.getElementById("wb-status").textContent = "No se pudo cargar Banco Mundial.";
+        document.getElementById("header-meta").textContent = "No se pudo leer data/latest.json";
       }
     }
 
-    async function loadGDELT() {
-      try {
-        const url = "https://api.gdeltproject.org/api/v2/doc/doc?query=Venezuela&mode=artlist&maxrecords=25&format=json";
-        const r = await fetch(url);
-        if (!r.ok) throw new Error("HTTP " + r.status);
-        const data = await r.json();
-        const count = Array.isArray(data.articles) ? data.articles.length : 0;
-        document.getElementById("kpi-gdelt").textContent = `${count} notas`;
-        document.getElementById("kpi-gdelt-meta").textContent = `Muestra reciente GDELT · Consulta: ${new Date().toLocaleDateString("es-VE")}`;
-        setStatus("st-gdelt", "OK (muestra)", true);
-      } catch (e) {
-        document.getElementById("kpi-gdelt").textContent = "Sin dato";
-        setStatus("st-gdelt", "Error / CORS o red", false);
-      }
-    }
-
-    function loadAll() {
-      loadMeteo();
-      loadWorldBank();
-      loadGDELT();
-    }
-
-    document.getElementById("btn-reload").addEventListener("click", loadAll);
-    loadAll();
+    document.getElementById("btn-reload").addEventListener("click", loadData);
+    loadData();
   </script>
 </body>
 </html>
