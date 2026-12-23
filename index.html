@@ -3,9 +3,13 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description" content="Monitor V1 de telemetría abierta para Venezuela (Caracas, Maracaibo y Ciudad Guayana). Datos con fuente, frecuencia y estado explícito." />
   <meta name="theme-color" content="#0a0c10" />
   <title>Monitor V1 — Telemetría Abierta (Venezuela)</title>
+  <meta name="description" content="Monitor técnico de telemetría abierta sobre Venezuela. Actualización automática diaria vía GitHub Actions." />
+  <meta property="og:title" content="Monitor V1 — Telemetría Abierta (Venezuela)" />
+  <meta property="og:description" content="Datos abiertos actualizados diariamente (Open-Meteo, Banco Mundial, GDELT) sin rellenos ni proyecciones." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://pukumundohive.github.io/telemetria-ve-v1/" />
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
   <style>
     :root {
@@ -157,8 +161,22 @@
     </section>
 
     <footer>
-      Publicado como sitio web técnico inicial por  <strong>Autor: Nahu Padilla</strong>. Actualización automática diaria vía GitHub Actions (sin proyección ni asesoría financiera regulada).
-    </footer>
+    <section style="margin-top: 2rem; padding: 1.25rem; border: 1px solid #2a3140; border-radius: 10px; font-size: 0.9rem; line-height: 1.5; opacity: 0.9;">
+    <h2 style="font-size: 1rem; margin: 0 0 0.6rem 0;">Metodología y fuentes</h2>
+    <p style="margin: 0 0 0.5rem 0;">
+      Los datos se recolectan de forma automática cada día mediante GitHub Actions y se publican en <code>data/latest.json</code> junto con un respaldo histórico diario (<code>data/history_YYYY-MM-DD.json</code>).
+    </p>
+    <ul style="margin: 0; padding-left: 1.2rem;">
+      <li><strong>Open-Meteo:</strong> temperatura y serie de 7 días (sin clave de API).</li>
+      <li><strong>Banco Mundial (API v2):</strong> indicador anual de población total.</li>
+      <li><strong>GDELT Doc 2.0 API:</strong> menciones recientes sobre Venezuela; ante límites de tasa (<code>HTTP 429</code>), el sistema reporta el estado real sin sustituir ni inventar cifras.</li>
+    </ul>
+  </section>
+
+  <footer style="margin-top: 1.5rem; font-size: 0.85rem; opacity: 0.8; text-align: center;">
+    Publicado como sitio web técnico inicial por <strong>Nahu Padilla</strong>.<br>
+    Actualización automática diaria vía GitHub Actions (sin proyección ni asesoría financiera regulada).
+  </footer>    
   </div>
 
   <script>
