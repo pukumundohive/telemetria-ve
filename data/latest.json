@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-23 17:06 UTC",
+  "updated_utc": "2026-12-24 17:06 UTC",
   "author": "nahupadilla",
   "sources": {
     "open_meteo": {
@@ -7,71 +7,71 @@
       "places": [
         {
           "name": "Caracas",
-          "current_temp": 29.7,
-          "current_time": "2026-12-23T13:00",
+          "current_temp": 29.0,
+          "current_time": "2026-12-24T13:00",
           "dates": [
-            "2026-12-17",
             "2026-12-18",
             "2026-12-19",
             "2026-12-20",
             "2026-12-21",
             "2026-12-22",
-            "2026-12-23"
+            "2026-12-23",
+            "2026-12-24"
           ],
           "temp_max": [
-            28.4,
             28.9,
             29.7,
             29.8,
             29.9,
             30.0,
-            29.8
+            29.8,
+            29.0
           ]
         },
         {
           "name": "Maracaibo",
           "current_temp": 34.6,
-          "current_time": "2026-12-23T13:00",
+          "current_time": "2026-12-24T13:00",
           "dates": [
-            "2026-12-17",
             "2026-12-18",
             "2026-12-19",
             "2026-12-20",
             "2026-12-21",
             "2026-12-22",
-            "2026-12-23"
+            "2026-12-23",
+            "2026-12-24"
           ],
           "temp_max": [
-            34.1,
             33.4,
             33.9,
             34.3,
             34.4,
             34.8,
-            35.1
+            35.1,
+            34.8
           ]
         },
         {
           "name": "Ciudad Guayana",
-          "current_temp": 32.5,
-          "current_time": "2026-12-23T13:00",
+          "current_temp": 31.6,
+          "current_time": "2026-12-24T13:00",
           "dates": [
-            "2026-12-17",
             "2026-12-18",
             "2026-12-19",
             "2026-12-20",
             "2026-12-21",
             "2026-12-22",
-            "2026-12-23"
+            "2026-12-23",
+            "2026-12-24"
           ],
           "temp_max": [
-            31.1,
             31.9,
             32.5,
             33.3,
             33.2,
             32.9,
-            32.9
+            32.7,
+            32.8
           ]
         }
       ]
@@ -122,7 +122,9 @@
         "La Unión Europea reducirá aranceles a productos venezolanos en 2027 para impulsar las exportaciones",
         "Venezuela y la UE aparcan las tensiones para impulsar el comercio bilateral",
         "Editorial : Libertad conquistada en Venezuela"
-      ]
+      ],
+      "stale_fallback": true,
+      "last_error": "HTTP Error 429: Too Many Requests"
     }
   }
 }
