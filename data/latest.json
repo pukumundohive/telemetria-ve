@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-24 17:06 UTC",
+  "updated_utc": "2026-12-25 17:08 UTC",
   "author": "nahupadilla",
   "sources": {
     "open_meteo": {
@@ -7,71 +7,71 @@
       "places": [
         {
           "name": "Caracas",
-          "current_temp": 29.0,
-          "current_time": "2026-12-24T13:00",
+          "current_temp": 26.0,
+          "current_time": "2026-12-25T13:00",
           "dates": [
-            "2026-12-18",
             "2026-12-19",
             "2026-12-20",
             "2026-12-21",
             "2026-12-22",
             "2026-12-23",
-            "2026-12-24"
+            "2026-12-24",
+            "2026-12-25"
           ],
           "temp_max": [
-            28.9,
             29.7,
             29.8,
             29.9,
             30.0,
             29.8,
-            29.0
+            29.0,
+            26.7
           ]
         },
         {
           "name": "Maracaibo",
-          "current_temp": 34.6,
-          "current_time": "2026-12-24T13:00",
+          "current_temp": 32.2,
+          "current_time": "2026-12-25T13:00",
           "dates": [
-            "2026-12-18",
             "2026-12-19",
             "2026-12-20",
             "2026-12-21",
             "2026-12-22",
             "2026-12-23",
-            "2026-12-24"
+            "2026-12-24",
+            "2026-12-25"
           ],
           "temp_max": [
-            33.4,
             33.9,
             34.3,
             34.4,
             34.8,
             35.1,
-            34.8
+            35.0,
+            32.5
           ]
         },
         {
           "name": "Ciudad Guayana",
-          "current_temp": 31.6,
-          "current_time": "2026-12-24T13:00",
+          "current_temp": 32.4,
+          "current_time": "2026-12-25T13:00",
           "dates": [
-            "2026-12-18",
             "2026-12-19",
             "2026-12-20",
             "2026-12-21",
             "2026-12-22",
             "2026-12-23",
-            "2026-12-24"
+            "2026-12-24",
+            "2026-12-25"
           ],
           "temp_max": [
-            31.9,
             32.5,
             33.3,
             33.2,
             32.9,
             32.7,
-            32.8
+            32.0,
+            32.5
           ]
         }
       ]
@@ -117,14 +117,12 @@
       "status": "ok",
       "count": 15,
       "sample_titles": [
-        "委內瑞拉特赦逾千人 川普表歡迎 | 政治犯 | 美國總統川普 | 酷刑",
         "UE prevé reducir aranceles a importaciones no petroleras de Venezuela",
         "La Unión Europea reducirá aranceles a productos venezolanos en 2027 para impulsar las exportaciones",
         "Venezuela y la UE aparcan las tensiones para impulsar el comercio bilateral",
-        "Editorial : Libertad conquistada en Venezuela"
-      ],
-      "stale_fallback": true,
-      "last_error": "HTTP Error 429: Too Many Requests"
+        "The New York Times : Donald Trump relega a María Machado y respalda la permanencia de Delcy Rodríguez en el poder",
+        "Экс - главу PDVSA Тельечеа перевели под домашний арест"
+      ]
     }
   }
 }
