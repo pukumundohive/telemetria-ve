@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-25 17:08 UTC",
+  "updated_utc": "2026-12-26 16:05 UTC",
   "author": "nahupadilla",
   "sources": {
     "open_meteo": {
@@ -7,71 +7,71 @@
       "places": [
         {
           "name": "Caracas",
-          "current_temp": 26.0,
-          "current_time": "2026-12-25T13:00",
+          "current_temp": 24.2,
+          "current_time": "2026-12-26T12:00",
           "dates": [
-            "2026-12-19",
             "2026-12-20",
             "2026-12-21",
             "2026-12-22",
             "2026-12-23",
             "2026-12-24",
-            "2026-12-25"
+            "2026-12-25",
+            "2026-12-26"
           ],
           "temp_max": [
-            29.7,
             29.8,
             29.9,
             30.0,
             29.8,
             29.0,
-            26.7
+            26.5,
+            24.2
           ]
         },
         {
           "name": "Maracaibo",
-          "current_temp": 32.2,
-          "current_time": "2026-12-25T13:00",
+          "current_temp": 30.8,
+          "current_time": "2026-12-26T12:00",
           "dates": [
-            "2026-12-19",
             "2026-12-20",
             "2026-12-21",
             "2026-12-22",
             "2026-12-23",
             "2026-12-24",
-            "2026-12-25"
+            "2026-12-25",
+            "2026-12-26"
           ],
           "temp_max": [
-            33.9,
             34.3,
             34.4,
             34.8,
             35.1,
             35.0,
-            32.5
+            32.7,
+            30.9
           ]
         },
         {
           "name": "Ciudad Guayana",
-          "current_temp": 32.4,
-          "current_time": "2026-12-25T13:00",
+          "current_temp": 30.8,
+          "current_time": "2026-12-26T12:00",
           "dates": [
-            "2026-12-19",
             "2026-12-20",
             "2026-12-21",
             "2026-12-22",
             "2026-12-23",
             "2026-12-24",
-            "2026-12-25"
+            "2026-12-25",
+            "2026-12-26"
           ],
           "temp_max": [
-            32.5,
             33.3,
             33.2,
             32.9,
             32.7,
             32.0,
-            32.5
+            33.3,
+            31.0
           ]
         }
       ]
@@ -122,7 +122,9 @@
         "Venezuela y la UE aparcan las tensiones para impulsar el comercio bilateral",
         "The New York Times : Donald Trump relega a María Machado y respalda la permanencia de Delcy Rodríguez en el poder",
         "Экс - главу PDVSA Тельечеа перевели под домашний арест"
-      ]
+      ],
+      "stale_fallback": true,
+      "last_error": "HTTP Error 429: Too Many Requests"
     }
   }
 }
