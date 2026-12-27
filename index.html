@@ -1,4 +1,4 @@
-<!doctype html>
+ <!doctype html>
 <html lang="es">
 <head>
   <meta charset="utf-8" />
@@ -101,6 +101,13 @@
         <div class="meta" id="kpi-gdelt-meta">Venezuela · Frecuencia: continua/diaria</div>
       </div>
       <div class="card">
+        <div class="tag">Tráfico aéreo · OpenSky / FR24</div>
+        <div class="kpi-val" id="kpi-flights">Cargando…</div>
+        <div class="meta" id="kpi-flights-meta">
+          Espacio aéreo VE · <a href="https://www.flightradar24.com/10.48,-66.90/6" target="_blank" rel="noopener" style="color:var(--accent);">Ver Flightradar24</a>
+        </div>
+      </div>
+      <div class="card">
         <div class="tag">Fuentes sectoriales / satelitales</div>
         <div class="kpi-val warn">Pendiente</div>
         <div class="meta">CAMS, FIRMS, Guri, BCV, OPEP, CAVENEZ</div>
@@ -118,6 +125,14 @@
         <div class="meta" id="wb-status">Consultando…</div>
         <canvas id="chartWB"></canvas>
       </div>
+    </section>
+
+    <section class="card" style="margin-bottom:22px;">
+      <h3>Oferta Airbnb Venezuela (corte editorial @venemetrics)</h3>
+      <div class="meta" id="airbnb-meta" style="margin-bottom:10px;">
+        Ventana 24–31 ene 2027 · Fuente: <a href="https://www.instagram.com/p/DhamOw5IN6j/?cnvx=YWxydWZieTZwZzI5" target="_blank" rel="noopener" style="color:var(--accent);">@venemetrics</a>
+      </div>
+      <canvas id="chartAirbnb" style="max-height:320px;"></canvas>
     </section>
 
     <section class="card">
@@ -179,7 +194,7 @@
   </div>
 
   <script>
-    let chartMeteo, chartWB;
+    let chartMeteo, chartWB, chartAirbnb;
 
     const setStatus = (elId, text, cls = "fail") => {
       const el = document.getElementById(elId);
@@ -268,6 +283,41 @@
             ? "GDELT limitó temporalmente las peticiones"
             : (gdelt?.error || "Error en recolección");
           setStatus("st-gdelt", is429 ? "Límite temporal (HTTP 429)" : "Error en recolección", is429 ? "warn" : "fail");
+        }
+
+        // Tráfico aéreo (OpenSky)
+        const flights = payload.sources?.opensky_vzla;
+        if (flights && flights.status === "ok") {
+          document.getElementById("kpi-flights").textContent = `${flights.airborne ?? 0} en vuelo`;
+          document.getElementById("kpi-flights-meta").innerHTML =
+            `Total detectados: ${flights.total_states ?? 0} · <a href="https://www.flightradar24.com/10.48,-66.90/6" target="_blank" rel="noopener" style="color:var(--accent);">Flightradar24</a>`;
+        } else {
+          document.getElementById("kpi-flights").textContent = "Sin dato";
+        }
+
+        // Airbnb (@venemetrics)
+        const airbnb = payload.sources?.airbnb_venemetrics;
+        if (airbnb && airbnb.status === "ok" && Array.isArray(airbnb.zones)) {
+          document.getElementById("airbnb-meta").innerHTML =
+            `Top 10: ${Number(airbnb.total_top10_listings).toLocaleString("es-VE")} anuncios · Costeras: ${airbnb.coastal_share_pct}% · ` +
+            `<a href="${airbnb.url}" target="_blank" rel="noopener" style="color:var(--accent);">Crédito: @venemetrics</a>`;
+          if (chartAirbnb) chartAirbnb.destroy();
+          chartAirbnb = new Chart(document.getElementById("chartAirbnb"), {
+            type: "bar",
+            data: {
+              labels: airbnb.zones.map(z => `${z.name} ($${z.median_usd})`),
+              datasets: [{
+                label: "Anuncios",
+                data: airbnb.zones.map(z => z.listings),
+                backgroundColor: "#60a5fa"
+              }]
+            },
+            options: {
+              indexAxis: "y",
+              responsive: true,
+              plugins: { legend: { labels: { color: "#e8edf5" } } }
+            }
+          });
         }
       } catch (e) {
         document.getElementById("header-meta").textContent = "No se pudo leer data/latest.json";
