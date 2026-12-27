@@ -1,4 +1,4 @@
- <!doctype html>
+<!doctype html>
 <html lang="es">
 <head>
   <meta charset="utf-8" />
@@ -42,7 +42,7 @@
       background: var(--panel); border: 1px solid var(--border); border-left: 3px solid var(--warn);
       padding: 12px 14px; border-radius: 8px; font-size: 0.9rem; color: var(--muted); margin-bottom: 20px;
     }
-    .grid-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; margin-bottom: 22px; }
+    .grid-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; margin-bottom: 22px; }
     .card {
       background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 14px;
     }
@@ -108,6 +108,11 @@
         </div>
       </div>
       <div class="card">
+        <div class="tag">Airbnb · Corte editorial @venemetrics</div>
+        <div class="kpi-val" id="kpi-airbnb">7.267</div>
+        <div class="meta" id="kpi-airbnb-meta">Top 10 zonas · 24–31 ene 2027 (65,5% costeras)</div>
+      </div>
+      <div class="card">
         <div class="tag">Fuentes sectoriales / satelitales</div>
         <div class="kpi-val warn">Pendiente</div>
         <div class="meta">CAMS, FIRMS, Guri, BCV, OPEP, CAVENEZ</div>
@@ -164,6 +169,18 @@
             <td>Venezuela (menciones)</td>
             <td>Diaria</td>
             <td id="st-gdelt">Pendiente</td>
+          </tr>
+          <tr>
+            <td>OpenSky Network / Flightradar24</td>
+            <td>Espacio aéreo de Venezuela</td>
+            <td>Diaria (Actions) / Vivo (enlace FR24)</td>
+            <td id="st-flights">Pendiente</td>
+          </tr>
+          <tr>
+            <td>Airbnb (@venemetrics — corte editorial)</td>
+            <td>Top 10 zonas turísticas y ciudades</td>
+            <td>Corte periódico (manual / atribuido)</td>
+            <td id="st-airbnb">Pendiente</td>
           </tr>
           <tr>
             <td>CAMS / NASA FIRMS / Guri / BCV / OPEP / CAVENEZ</td>
@@ -291,15 +308,22 @@
           document.getElementById("kpi-flights").textContent = `${flights.airborne ?? 0} en vuelo`;
           document.getElementById("kpi-flights-meta").innerHTML =
             `Total detectados: ${flights.total_states ?? 0} · <a href="https://www.flightradar24.com/10.48,-66.90/6" target="_blank" rel="noopener" style="color:var(--accent);">Flightradar24</a>`;
+          setStatus("st-flights", "OK (vía Actions)", "ok");
         } else {
           document.getElementById("kpi-flights").textContent = "Sin dato";
+          setStatus("st-flights", "Error en recolección", "fail");
         }
 
         // Airbnb (@venemetrics)
         const airbnb = payload.sources?.airbnb_venemetrics;
         if (airbnb && airbnb.status === "ok" && Array.isArray(airbnb.zones)) {
+          const totalAirbnb = Number(airbnb.total_top10_listings).toLocaleString("es-VE");
+          document.getElementById("kpi-airbnb").textContent = `${totalAirbnb} anuncios`;
+          document.getElementById("kpi-airbnb-meta").textContent =
+            `Top 10 · Costeras: ${airbnb.coastal_share_pct}% · Corte: ${airbnb.period}`;
+          setStatus("st-airbnb", "OK (corte editorial)", "ok");
           document.getElementById("airbnb-meta").innerHTML =
-            `Top 10: ${Number(airbnb.total_top10_listings).toLocaleString("es-VE")} anuncios · Costeras: ${airbnb.coastal_share_pct}% · ` +
+            `Top 10: ${totalAirbnb} anuncios · Costeras: ${airbnb.coastal_share_pct}% · ` +
             `<a href="${airbnb.url}" target="_blank" rel="noopener" style="color:var(--accent);">Crédito: @venemetrics</a>`;
           if (chartAirbnb) chartAirbnb.destroy();
           chartAirbnb = new Chart(document.getElementById("chartAirbnb"), {
