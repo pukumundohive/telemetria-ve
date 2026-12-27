@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-26 16:05 UTC",
+  "updated_utc": "2026-12-27 03:03 UTC",
   "author": "nahupadilla",
   "sources": {
     "open_meteo": {
@@ -7,8 +7,8 @@
       "places": [
         {
           "name": "Caracas",
-          "current_temp": 24.2,
-          "current_time": "2026-12-26T12:00",
+          "current_temp": 19.1,
+          "current_time": "2026-12-26T23:00",
           "dates": [
             "2026-12-20",
             "2026-12-21",
@@ -25,13 +25,13 @@
             29.8,
             29.0,
             26.5,
-            24.2
+            24.9
           ]
         },
         {
           "name": "Maracaibo",
-          "current_temp": 30.8,
-          "current_time": "2026-12-26T12:00",
+          "current_temp": 27.3,
+          "current_time": "2026-12-26T23:00",
           "dates": [
             "2026-12-20",
             "2026-12-21",
@@ -48,13 +48,13 @@
             35.1,
             35.0,
             32.7,
-            30.9
+            30.5
           ]
         },
         {
           "name": "Ciudad Guayana",
-          "current_temp": 30.8,
-          "current_time": "2026-12-26T12:00",
+          "current_temp": 24.6,
+          "current_time": "2026-12-26T23:00",
           "dates": [
             "2026-12-20",
             "2026-12-21",
@@ -71,7 +71,7 @@
             32.7,
             32.0,
             33.3,
-            31.0
+            30.7
           ]
         }
       ]
@@ -125,6 +125,89 @@
       ],
       "stale_fallback": true,
       "last_error": "HTTP Error 429: Too Many Requests"
+    },
+    "opensky_vzla": {
+      "status": "ok",
+      "provider": "OpenSky Network (referencia tráfico aéreo; visual en Flightradar24)",
+      "total_states": 6,
+      "airborne": 6,
+      "on_ground": 0
+    },
+    "airbnb_venemetrics": {
+      "source": "@venemetrics",
+      "url": "https://www.instagram.com/p/DhamOw5IN6j/?cnvx=YWxydWZieTZwZzI5",
+      "period": "2027-01-24 a 2027-01-31",
+      "total_top10_listings": 7267,
+      "coastal_share_pct": 65.5,
+      "guest_favorite_pct": {
+        "Valencia": 38.7,
+        "Caracas": 33.6,
+        "Isla de Margarita": 12.5,
+        "Morrocoy": 10.2
+      },
+      "zones": [
+        {
+          "name": "Isla de Margarita",
+          "type": "Zona turística",
+          "listings": 2226,
+          "median_usd": 67
+        },
+        {
+          "name": "Morrocoy (Tucacas / Chichiriviche)",
+          "type": "Zona turística",
+          "listings": 1144,
+          "median_usd": 101
+        },
+        {
+          "name": "Gran Caracas",
+          "type": "Ciudad principal",
+          "listings": 1136,
+          "median_usd": 75
+        },
+        {
+          "name": "Lechería / Puerto La Cruz",
+          "type": "Zona turística",
+          "listings": 876,
+          "median_usd": 71
+        },
+        {
+          "name": "Mérida (Ciudad y Páramo)",
+          "type": "Ciudad principal",
+          "listings": 531,
+          "median_usd": 50
+        },
+        {
+          "name": "Valencia",
+          "type": "Ciudad principal",
+          "listings": 495,
+          "median_usd": 54
+        },
+        {
+          "name": "Higuerote / Barlovento",
+          "type": "Zona turística",
+          "listings": 343,
+          "median_usd": 83
+        },
+        {
+          "name": "Maracaibo",
+          "type": "Ciudad principal",
+          "listings": 181,
+          "median_usd": 66
+        },
+        {
+          "name": "La Guaira (Litoral Central)",
+          "type": "Zona turística",
+          "listings": 168,
+          "median_usd": 88
+        },
+        {
+          "name": "Barquisimeto",
+          "type": "Ciudad principal",
+          "listings": 167,
+          "median_usd": 57
+        }
+      ],
+      "status": "ok"
     }
   }
 }
