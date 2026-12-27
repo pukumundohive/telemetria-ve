@@ -64,6 +64,30 @@ def get_gdelt():
         "sample_titles": [a.get("title", "") for a in arts[:5] if a.get("title")],
     }
 
+def get_opensky_vzla():
+    # Cuadrante aproximado del espacio aéreo de Venezuela
+    url = "https://opensky-network.org/api/states/all?lamin=0.6&lomin=-73.4&lamax=12.3&lomax=-59.8"
+    data = fetch_json(url, timeout=25, retries=2, backoff=6)
+    states = data.get("states") or []
+    on_ground = sum(1 for s in states if len(s) > 8 and s[8] is True)
+    airborne = max(0, len(states) - on_ground)
+    return {
+        "status": "ok",
+        "provider": "OpenSky Network (referencia tráfico aéreo; visual en Flightradar24)",
+        "total_states": len(states),
+        "airborne": airborne,
+        "on_ground": on_ground,
+    }
+
+def get_airbnb_venemetrics():
+    path = "data/airbnb_venemetrics.json"
+    if not os.path.exists(path):
+        return {"status": "error", "error": "Falta data/airbnb_venemetrics.json"}
+    with open(path, "r", encoding="utf-8") as f:
+        snap = json.load(f)
+    snap["status"] = "ok"
+    return snap
+
 def main():
     os.makedirs("data", exist_ok=True)
     prev_path = "data/latest.json"
@@ -82,7 +106,15 @@ def main():
         "sources": {},
     }
 
-    for key, fn in [("open_meteo", get_open_meteo), ("world_bank", get_world_bank), ("gdelt", get_gdelt)]:
+    sources = [
+        ("open_meteo", get_open_meteo),
+        ("world_bank", get_world_bank),
+        ("gdelt", get_gdelt),
+        ("opensky_vzla", get_opensky_vzla),
+        ("airbnb_venemetrics", get_airbnb_venemetrics),
+    ]
+
+    for key, fn in sources:
         try:
             result["sources"][key] = fn()
         except Exception as e:
