@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-27 03:03 UTC",
+  "updated_utc": "2026-12-27 03:22 UTC",
   "author": "nahupadilla",
   "sources": {
     "open_meteo": {
@@ -7,8 +7,8 @@
       "places": [
         {
           "name": "Caracas",
-          "current_temp": 19.1,
-          "current_time": "2026-12-26T23:00",
+          "current_temp": 19.0,
+          "current_time": "2026-12-26T23:15",
           "dates": [
             "2026-12-20",
             "2026-12-21",
@@ -30,8 +30,8 @@
         },
         {
           "name": "Maracaibo",
-          "current_temp": 27.3,
-          "current_time": "2026-12-26T23:00",
+          "current_temp": 27.2,
+          "current_time": "2026-12-26T23:15",
           "dates": [
             "2026-12-20",
             "2026-12-21",
@@ -53,8 +53,8 @@
         },
         {
           "name": "Ciudad Guayana",
-          "current_temp": 24.6,
-          "current_time": "2026-12-26T23:00",
+          "current_temp": 24.5,
+          "current_time": "2026-12-26T23:15",
           "dates": [
             "2026-12-20",
             "2026-12-21",
@@ -129,8 +129,8 @@
     "opensky_vzla": {
       "status": "ok",
       "provider": "OpenSky Network (referencia tráfico aéreo; visual en Flightradar24)",
-      "total_states": 6,
-      "airborne": 6,
+      "total_states": 4,
+      "airborne": 4,
       "on_ground": 0
     },
     "airbnb_venemetrics": {
