@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-29 17:47 UTC",
+  "updated_utc": "2026-12-30 21:18 UTC",
   "author": "nahupadilla",
   "sources": {
     "open_meteo": {
@@ -7,71 +7,71 @@
       "places": [
         {
           "name": "Caracas",
-          "current_temp": 27.3,
-          "current_time": "2026-12-29T13:45",
+          "current_temp": 26.4,
+          "current_time": "2026-12-30T17:15",
           "dates": [
-            "2026-12-23",
             "2026-12-24",
             "2026-12-25",
             "2026-12-26",
             "2026-12-27",
             "2026-12-28",
-            "2026-12-29"
+            "2026-12-29",
+            "2026-12-30"
           ],
           "temp_max": [
-            29.8,
             29.0,
             26.5,
             24.9,
             28.1,
             28.6,
-            28.6
+            28.3,
+            28.9
           ]
         },
         {
           "name": "Maracaibo",
-          "current_temp": 32.8,
-          "current_time": "2026-12-29T13:45",
+          "current_temp": 31.8,
+          "current_time": "2026-12-30T17:15",
           "dates": [
-            "2026-12-23",
             "2026-12-24",
             "2026-12-25",
             "2026-12-26",
             "2026-12-27",
             "2026-12-28",
-            "2026-12-29"
+            "2026-12-29",
+            "2026-12-30"
           ],
           "temp_max": [
-            35.1,
             35.0,
             32.7,
             30.5,
             32.5,
             33.4,
-            33.2
+            33.6,
+            33.5
           ]
         },
         {
           "name": "Ciudad Guayana",
-          "current_temp": 33.4,
-          "current_time": "2026-12-29T13:45",
+          "current_temp": 30.0,
+          "current_time": "2026-12-30T17:15",
           "dates": [
-            "2026-12-23",
             "2026-12-24",
             "2026-12-25",
             "2026-12-26",
             "2026-12-27",
             "2026-12-28",
-            "2026-12-29"
+            "2026-12-29",
+            "2026-12-30"
           ],
           "temp_max": [
-            32.7,
             32.0,
             33.3,
             30.7,
             31.8,
             32.3,
-            33.4
+            33.0,
+            32.4
           ]
         }
       ]
@@ -122,13 +122,15 @@
         "Экс - главу PDVSA Тельечеа перевели под домашний арест",
         " ¿ Qué fue del niño que dio voz a  Mi burrito sabanero ? ",
         "De la hallaca al pan de jamón : ecuatorianos que incorporaron sabores extranjeros a su mesa navideña"
-      ]
+      ],
+      "stale_fallback": true,
+      "last_error": "HTTP Error 429: Too Many Requests"
     },
     "opensky_vzla": {
       "status": "ok",
       "provider": "OpenSky Network (referencia tráfico aéreo; visual en Flightradar24)",
-      "total_states": 3,
-      "airborne": 3,
+      "total_states": 5,
+      "airborne": 5,
       "on_ground": 0
     },
     "airbnb_venemetrics": {
