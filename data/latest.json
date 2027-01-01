@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-31 17:45 UTC",
+  "updated_utc": "2027-01-01 17:59 UTC",
   "author": "nahupadilla",
   "sources": {
     "open_meteo": {
@@ -7,70 +7,70 @@
       "places": [
         {
           "name": "Caracas",
-          "current_temp": 28.6,
-          "current_time": "2026-12-31T13:45",
+          "current_temp": 29.3,
+          "current_time": "2027-01-01T13:45",
           "dates": [
-            "2026-12-25",
             "2026-12-26",
             "2026-12-27",
             "2026-12-28",
             "2026-12-29",
             "2026-12-30",
-            "2026-12-31"
+            "2026-12-31",
+            "2027-01-01"
           ],
           "temp_max": [
-            26.5,
             24.9,
             28.1,
             28.6,
             28.3,
             28.9,
-            28.9
+            28.8,
+            29.3
           ]
         },
         {
           "name": "Maracaibo",
-          "current_temp": 34.3,
-          "current_time": "2026-12-31T13:45",
+          "current_temp": 31.3,
+          "current_time": "2027-01-01T13:45",
           "dates": [
-            "2026-12-25",
             "2026-12-26",
             "2026-12-27",
             "2026-12-28",
             "2026-12-29",
             "2026-12-30",
-            "2026-12-31"
+            "2026-12-31",
+            "2027-01-01"
           ],
           "temp_max": [
-            32.7,
             30.5,
             32.5,
             33.4,
             33.6,
             33.0,
-            34.3
+            34.6,
+            33.0
           ]
         },
         {
           "name": "Ciudad Guayana",
-          "current_temp": 27.6,
-          "current_time": "2026-12-31T13:45",
+          "current_temp": 32.7,
+          "current_time": "2027-01-01T13:45",
           "dates": [
-            "2026-12-25",
             "2026-12-26",
             "2026-12-27",
             "2026-12-28",
             "2026-12-29",
             "2026-12-30",
-            "2026-12-31"
+            "2026-12-31",
+            "2027-01-01"
           ],
           "temp_max": [
-            33.3,
             30.7,
             31.8,
             32.3,
             33.0,
             32.4,
+            32.6,
             32.8
           ]
         }
@@ -117,20 +117,17 @@
       "status": "ok",
       "count": 15,
       "sample_titles": [
-        "La Unión Europea reducirá aranceles a productos venezolanos en 2027 para impulsar las exportaciones",
-        "The New York Times : Donald Trump relega a María Machado y respalda la permanencia de Delcy Rodríguez en el poder",
-        "Экс - главу PDVSA Тельечеа перевели под домашний арест",
-        " ¿ Qué fue del niño que dio voz a  Mi burrito sabanero ? ",
-        "De la hallaca al pan de jamón : ecuatorianos que incorporaron sabores extranjeros a su mesa navideña"
-      ],
-      "stale_fallback": true,
-      "last_error": "HTTP Error 429: Too Many Requests"
+        "Venezuela entrega 3 . 355 viviendas a afectados por los sismos",
+        "Delcy Rodríguez invita a los migrantes venezolanos a regresar al país :  Bienvenidos todos los que quieran regresar  ",
+        "쿠바의 앞날은 ?… 1년 전 트럼프가 군사 개입한 베네수엘라의 현주소",
+        "Родригес : 2026 год оказался сложным для Венесуэлы после атаки США"
+      ]
     },
     "opensky_vzla": {
       "status": "ok",
       "provider": "OpenSky Network (referencia tráfico aéreo; visual en Flightradar24)",
-      "total_states": 7,
-      "airborne": 7,
+      "total_states": 11,
+      "airborne": 11,
       "on_ground": 0
     },
     "airbnb_venemetrics": {
