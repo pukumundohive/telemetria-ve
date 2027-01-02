@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2027-01-01 17:59 UTC",
+  "updated_utc": "2027-01-02 16:49 UTC",
   "author": "nahupadilla",
   "sources": {
     "open_meteo": {
@@ -7,71 +7,71 @@
       "places": [
         {
           "name": "Caracas",
-          "current_temp": 29.3,
-          "current_time": "2027-01-01T13:45",
+          "current_temp": 24.0,
+          "current_time": "2027-01-02T12:45",
           "dates": [
-            "2026-12-26",
             "2026-12-27",
             "2026-12-28",
             "2026-12-29",
             "2026-12-30",
             "2026-12-31",
-            "2027-01-01"
+            "2027-01-01",
+            "2027-01-02"
           ],
           "temp_max": [
-            24.9,
             28.1,
             28.6,
             28.3,
             28.9,
             28.8,
-            29.3
+            29.2,
+            26.4
           ]
         },
         {
           "name": "Maracaibo",
-          "current_temp": 31.3,
-          "current_time": "2027-01-01T13:45",
+          "current_temp": 31.4,
+          "current_time": "2027-01-02T12:45",
           "dates": [
-            "2026-12-26",
             "2026-12-27",
             "2026-12-28",
             "2026-12-29",
             "2026-12-30",
             "2026-12-31",
-            "2027-01-01"
+            "2027-01-01",
+            "2027-01-02"
           ],
           "temp_max": [
-            30.5,
             32.5,
             33.4,
             33.6,
             33.0,
             34.6,
-            33.0
+            34.0,
+            32.7
           ]
         },
         {
           "name": "Ciudad Guayana",
-          "current_temp": 32.7,
-          "current_time": "2027-01-01T13:45",
+          "current_temp": 33.0,
+          "current_time": "2027-01-02T12:45",
           "dates": [
-            "2026-12-26",
             "2026-12-27",
             "2026-12-28",
             "2026-12-29",
             "2026-12-30",
             "2026-12-31",
-            "2027-01-01"
+            "2027-01-01",
+            "2027-01-02"
           ],
           "temp_max": [
-            30.7,
             31.8,
             32.3,
             33.0,
             32.4,
             32.6,
-            32.8
+            33.1,
+            33.5
           ]
         }
       ]
@@ -121,13 +121,15 @@
         "Delcy Rodríguez invita a los migrantes venezolanos a regresar al país :  Bienvenidos todos los que quieran regresar  ",
         "쿠바의 앞날은 ?… 1년 전 트럼프가 군사 개입한 베네수엘라의 현주소",
         "Родригес : 2026 год оказался сложным для Венесуэлы после атаки США"
-      ]
+      ],
+      "stale_fallback": true,
+      "last_error": "HTTP Error 429: Too Many Requests"
     },
     "opensky_vzla": {
       "status": "ok",
       "provider": "OpenSky Network (referencia tráfico aéreo; visual en Flightradar24)",
-      "total_states": 11,
-      "airborne": 11,
+      "total_states": 8,
+      "airborne": 8,
       "on_ground": 0
     },
     "airbnb_venemetrics": {
